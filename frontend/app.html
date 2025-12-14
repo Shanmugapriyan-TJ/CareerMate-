@@ -72,18 +72,26 @@
             <div class="bento-card card-upload">
                 <h3>Your Resume</h3>
                 <div class="upload-drop-zone" id="dropArea">
-                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 700;">Drop PDF</p>
-                    <p style="opacity: 0.8">or click to browse</p>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 700;">Drop Resume Here</p>
+                    <p style="opacity: 0.8; font-size: 0.9rem;">PDF, TXT, or MD files</p>
                     <input type="file" id="resumeUpload" accept=".pdf,.txt,.md">
                     <p class="upload-text" style="margin-top: 1rem; font-weight: 600;"></p>
                 </div>
                 <!-- Text Input Toggle (Hidden by default) -->
-                <textarea id="resumeTextInput" placeholder="Paste resume text..." rows="8" class="hidden"
-                    style="margin-top: 1rem; color: white; background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 12px;"></textarea>
-                <div style="margin-top: 1rem; text-align: right;">
+                <textarea id="resumeTextInput"
+                    placeholder="Paste resume text...&#10;&#10;Example:&#10;John Doe&#10;Software Developer&#10;&#10;Experience: 3 years Python development...&#10;Skills: Python, JavaScript, React..."
+                    rows="8" class="hidden"
+                    style="margin-top: 1rem; color: white; background: rgba(255,255,255,0.15); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);"></textarea>
+                <div style="margin-top: 1rem; text-align: center;">
                     <button id="toggleResumeText"
-                        style="background: none; border: none; color: white; opacity: 0.7; cursor: pointer; text-decoration: underline;">Switch
-                        to Text</button>
+                        style="background: linear-gradient(135deg, #1ABCFE, #0E8FCD); border: none; color: white; cursor: pointer; padding: 0.7rem 1.5rem; border-radius: 10px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin: 0 auto; transition: all 0.3s; box-shadow: 0 4px 15px rgba(26, 188, 254, 0.3);">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 11 12 14 22 4"></polyline>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                        Paste text instead
+                    </button>
                 </div>
             </div>
 
