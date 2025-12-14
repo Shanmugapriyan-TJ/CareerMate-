@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo-area" style="text-decoration: none; color: inherit;">
+            <div class="logo-icon">
+                <img src="logo.png" alt="CareerMate Logo" width="40" height="40"
+                    style="border-radius: 8px; object-fit: cover;">
+            </div>
+            <span>CareerMate</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item active">
+                Resume Analyzer
+            </a>
+            <a href="projects.html" class="nav-item">
+                Project Showcase
+            </a>
+            <a href="interview.html" class="nav-item">
+                Mock Interview
+            </a>
+            <a href="#" id="sidebarChatBtn" class="nav-item" style="color: var(--figma-purple)">
+                AI Coach
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" style="position: relative;">
+        <!-- Header / Toggle Area -->
+        <div style="position: absolute; top: 2rem; right: 4rem; z-index: 10;">
+            <button id="themeToggleBtn"
+                style="background: transparent; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 0.95rem; padding: 8px 16px; border-radius: 20px; background: rgba(255,255,255,0.5); backdrop-filter: blur(8px);">
+                <!-- Icon injected by JS -->
+                Light Mode
+            </button>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section animate-pop">
+            <h1 class="hero-title">Optimize your career<br>with AI precision.</h1>
+            <p class="hero-subtitle">Upload your resume and job description to get instant, Professional-grade analytics
+                and
+                feedback.</p>
+        </div>
+
+        <!-- Bento Grid Input Area -->
+        <div class="bento-grid">
+
+            <!-- Job Description (Large) -->
+            <div class="bento-card card-input">
+                <h3>Job Description</h3>
+                <textarea id="jdInput" placeholder="Paste the job description here..." rows="12"></textarea>
+            </div>
+
+            <!-- Resume Upload (Purple Accent) -->
+            <div class="bento-card card-upload">
+                <h3>Your Resume</h3>
+                <div class="upload-drop-zone" id="dropArea">
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 700;">Drop PDF</p>
+                    <p style="opacity: 0.8">or click to browse</p>
+                    <input type="file" id="resumeUpload" accept=".pdf,.txt,.md">
+                    <p class="upload-text" style="margin-top: 1rem; font-weight: 600;"></p>
+                </div>
+                <!-- Text Input Toggle (Hidden by default) -->
+                <textarea id="resumeTextInput" placeholder="Paste resume text..." rows="8" class="hidden"
+                    style="margin-top: 1rem; color: white; background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 12px;"></textarea>
+                <div style="margin-top: 1rem; text-align: right;">
+                    <button id="toggleResumeText"
+                        style="background: none; border: none; color: white; opacity: 0.7; cursor: pointer; text-decoration: underline;">Switch
+                        to Text</button>
+                </div>
+            </div>
+
+            <!-- Analyze Button Container (Full Width) -->
+            <div class="bento-card"
+                style="grid-column: span 12; align-items: center; justify-content: center; background: transparent; padding: 0; box-shadow: none; border: none;">
+                <button id="analyzeBtn" class="btn-action">Begin Analysis</button>
+                <div id="errorContainer" class="hidden"
+                    style="margin-top: 1rem; color: var(--figma-red); background: #FFF5F5; padding: 0.8rem 1.5rem; border-radius: 100px; font-weight: 600;">
+                    <span id="errorMsg"></span>
+                </div>
+            </div>
+
+            <!-- RESULTS SECTION (Hidden Initially) -->
+            <div id="resultsSection" class="hidden" style="display: contents;">
+
+                <!-- Score Card -->
+                <div class="bento-card card-score">
+                    <h3>Match Score</h3>
+                    <div class="score-display">
+                        <svg class="score-circle" width="160" height="160" viewBox="0 0 200 200"
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotate(-90deg);">
+                            <circle class="score-bg" cx="100" cy="100" r="90" fill="none" stroke="#F0F0F0"
+                                stroke-width="12"></circle>
+                            <circle class="score-progress" cx="100" cy="100" r="90" fill="none" stroke="#1ABCFE"
+                                stroke-width="12" stroke-linecap="round" stroke-dasharray="565.48"
+                                stroke-dashoffset="565.48"></circle>
+                        </svg>
+                        <div class="score-inner" style="position: relative; z-index: 2;">
+                            <span class="score-val score-number">0</span>
+                            <span style="font-size: 0.9rem; color: #888; font-weight: 600;">MATCH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Card -->
+                <div class="bento-card card-skills">
+                    <h3>Skills Analysis</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--figma-green); margin-bottom: 0.8rem;">Matched</h4>
+                            <div id="matchedList" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--figma-red); margin-bottom: 0.8rem;">Missing</h4>
+                            <div id="missingList" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review / Gap Analysis -->
+                <div class="bento-card" style="grid-column: span 12; background: #fff;">
+                    <h3>AI Feedback</h3>
+                    <div class="insight-box" style="font-size: 1.1rem; line-height: 1.6; color: #444;">
+                        <p id="gapAnalysisText">Analyzing...</p>
+                    </div>
+                </div>
+
+                <!-- Suggestions -->
+                <div class="bento-card" style="grid-column: span 12;">
+                    <h3 style="color: var(--figma-orange)">Suggestions</h3>
+                    <ul id="suggestionsList"
+                        style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem;">
+                    </ul>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="bento-card" style="grid-column: span 6;">
+                    <h3 style="color: var(--figma-blue)">Recommended Courses</h3>
+                    <ul id="coursesList" style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem;">
+                    </ul>
+                </div>
+
+                <div class="bento-card" style="grid-column: span 6;">
+                    <h3 style="color: var(--figma-purple)">Project Ideas</h3>
+                    <ul id="projectsList" style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem;">
+                    </ul>
+                </div>
+
+                <!-- Integrated Analytics -->
+                <div class="bento-card card-stats">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3>Market Analytics</h3>
+                            <p style="opacity: 0.7; margin-bottom: 1.5rem;">Aggregate data from all users</p>
+                        </div>
+                        <a href="analytics.html"
+                            style="color: var(--figma-blue); text-decoration: none; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 4px;">
+                            View Full Dashboard
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div style="display: flex; gap: 3rem;">
+                        <div>
+                            <div style="font-size: 0.9rem; opacity: 0.7;">TOTAL ANALYSES</div>
+                            <div id="totalAnalyses" style="font-size: 3rem; font-weight: 800;">0</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.9rem; opacity: 0.7;">AVG SCORE</div>
+                            <div id="avgScore" style="font-size: 3rem; font-weight: 800;">0%</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4 style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 1rem;">TOP MISSING SKILLS IN MARKET
+                        </h4>
+                        <div id="topSkills" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+                    </div>
+
+                    <!-- Hidden but preserved for logic -->
+                    <div id="integratedAnalytics" style="display: none;">
+                        <div id="statsContainer">
+                            <div class="score-bars">
+                                <span id="excellentCount"></span>
+                                <div id="excellentBar"></div>
+                                <span id="goodCount"></span>
+                                <div id="goodBar"></div>
+                                <span id="fairCount"></span>
+                                <div id="fairBar"></div>
+                                <span id="poorCount"></span>
+                                <div id="poorBar"></div>
+                            </div>
+                            <div id="jobCategories"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat Widget -->
+    <div id="chatWidget" class="chat-widget">
+        <button id="chatToggleBtn" class="chat-fab">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+
+        <div id="chatWindow" class="chat-window">
+            <div class="chat-header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div
+                        style="width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1v-1a7 7 0 0 1 7-7M2 13h20" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.2rem; margin: 0;">AI Career Coach</h3>
+                        <p style="font-size: 0.8rem; opacity: 0.8;">Always online</p>
+                    </div>
+                </div>
+                <button id="closeChatOps" style="background:none; border:none; color:white; cursor:pointer;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot">
+                    Hello! 🎨 I'm your creative career assistant. How can I help you design your future?
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Ask anything..." autocomplete="off">
+                <button id="sendMessageBtn"
+                    style="background: #000; color: #fff; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="hidden"
+        style="position: fixed; inset: 0; background: rgba(255,255,255,0.9); z-index: 10000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div
+            style="width: 50px; height: 50px; border: 4px solid #eee; border-top-color: var(--figma-purple); border-radius: 50%; animation: spin 1s linear infinite;">
+        </div>
+        <p style="margin-top: 1rem; font-weight: 700; font-size: 1.2rem;">Designing your analytics...</p>
+    </div>
+    <style>
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script src="theme.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="app.js"></script>
+    <script src="analytics.js"></script>
+</body>
+
+</html>

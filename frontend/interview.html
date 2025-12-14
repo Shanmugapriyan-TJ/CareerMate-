@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview - CareerMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .interview-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            color: #1e293b;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+        }
+
+        .answer-area {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .answer-area:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .feedback-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid #4f46e5;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-high {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .score-med {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .score-low {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo-area" style="text-decoration: none; color: inherit;">
+            <div class="logo-icon">
+                <img src="logo.png" alt="CareerMate Logo" width="40" height="40"
+                    style="border-radius: 8px; object-fit: cover;">
+            </div>
+            <span class="logo-text">CareerMate</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="app.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Resume Analyzer
+            </a>
+            <a href="projects.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                Project Showcase
+            </a>
+            <a href="interview.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                Mock Interview
+            </a>
+
+            <!-- Theme Toggle removed from here -->
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="page-title">
+                <h1>AI Mock Interview</h1>
+                <p>Practice with role-specific questions and get instant feedback</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button id="themeToggleBtn"
+                    style="background: transparent; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 0.95rem; padding: 8px 16px; border-radius: 20px; background: rgba(255,255,255,0.5); backdrop-filter: blur(8px);">
+                    <!-- Icon injected by JS -->
+                    Light Mode
+                </button>
+                <button class="btn-secondary">Interview History</button>
+            </div>
+        </header>
+
+        <!-- Setup View -->
+        <div id="setupView" class="card">
+            <h2>Start Interview Session</h2>
+            <div class="form-group" style="margin-top: 1.5rem;">
+                <label>Target Role</label>
+                <input type="text" id="roleInput" placeholder="e.g. Frontend Developer, Product Manager"
+                    value="Software Engineer">
+            </div>
+
+            <div class="form-group">
+                <label>Experience Level</label>
+                <select id="experienceInput"
+                    style="width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px;">
+                    <option value="Intern">Intern</option>
+                    <option value="Junior">Junior (0-2 years)</option>
+                    <option value="Mid-Level" selected>Mid-Level (2-5 years)</option>
+                    <option value="Senior">Senior (5+ years)</option>
+                    <option value="Lead">Lead / Manager</option>
+                </select>
+            </div>
+
+            <button id="startBtn" class="btn-analyze" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                Start Interview
+            </button>
+            <div id="setupError" class="error-message hidden" style="margin-top: 1rem;"></div>
+        </div>
+
+        <!-- Question View -->
+        <div id="questionView" class="hidden">
+            <div class="question-card">
+                <div class="question-number">Question <span id="currentQNum">1</span> of <span id="totalQNum">5</span>
+                </div>
+                <div id="questionText" class="question-text">Loading question...</div>
+
+                <textarea id="answerInput" class="answer-area" rows="6"
+                    placeholder="Type your answer here... (Tip: Use the STAR method)"></textarea>
+
+                <div class="btn-controls">
+                    <button id="submitAnswerBtn" class="btn-analyze">Submit Answer</button>
+                    <button id="nextQuestionBtn" class="btn-primary hidden" style="background: #334155;">Next Question
+                        →</button>
+                </div>
+
+                <!-- Feedback Area -->
+                <div id="feedbackArea" class="feedback-card hidden">
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <h3 style="margin: 0; font-size: 1.1rem;">AI Feedback</h3>
+                        <span id="scoreBadge" class="score-badge">Score: --</span>
+                    </div>
+                    <p id="feedbackText" style="color: #334155; line-height: 1.6; margin-bottom: 1rem;"></p>
+                    <div style="background: white; padding: 0.8rem; border-radius: 8px; border: 1px dashed #4f46e5;">
+                        <strong style="color: #4f46e5;">💡 Tip:</strong> <span id="tipText"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completion View -->
+        <div id="completionView" class="card hidden" style="text-align: center; padding: 3rem 1rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h2>Interview Completed!</h2>
+            <p style="color: #64748b; margin-bottom: 2rem;">Great job practicing! Consistent practice is key to ace your
+                real interviews.</p>
+            <button onclick="location.reload()" class="btn-primary">Start New Session</button>
+            <a href="index.html" class="btn-secondary"
+                style="margin-left: 1rem; text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 8px; background: #f1f5f9; color: #334155; font-weight: 600;">Back
+                to Home</a>
+        </div>
+        </div>
+
+        <!-- Chat Widget -->
+        <div id="chatWidget" class="chat-widget">
+            <button id="chatToggleBtn" class="chat-fab">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </button>
+
+            <div id="chatWindow" class="chat-window">
+                <div class="chat-header">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1v-1a7 7 0 0 1 7-7M2 13h20" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.2rem; margin: 0;">AI Career Coach</h3>
+                            <p style="font-size: 0.8rem; opacity: 0.8;">Always online</p>
+                        </div>
+                    </div>
+                    <button id="closeChatOps" style="background:none; border:none; color:white; cursor:pointer;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot">
+                        Hello! 🎨 I'm your creative career assistant. How can I help you design your future?
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask anything..." autocomplete="off">
+                    <button id="sendMessageBtn"
+                        style="background: #000; color: #fff; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="theme.js"></script>
+        <script src="chatbot.js"></script>
+        <script src="interview.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - CareerMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link re l="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo-area" style="text-decoration: none; color: inherit;">
+            <div class="logo-icon">
+                <img src="logo.png" alt="CareerMate Logo" width="40" height="40"
+                    style="border-radius: 8px; object-fit: cover;">
+            </div>
+            <span class="logo-text">CareerMate</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="app.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Resume Analyzer
+            </a>
+            <a href="analytics.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Analytics
+            </a>
+            <a href="projects.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                Project Showcase
+            </a>
+            <a href="interview.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                Mock Interview
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="page-header">
+            <div class="page-title">
+                <h1>Analytics Dashboard</h1>
+                <p>Track aggregate statistics and skill trends</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button id="themeToggleBtn"
+                    style="background: transparent; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 0.95rem; padding: 8px 16px; border-radius: 20px; background: rgba(255,255,255,0.5); backdrop-filter: blur(8px);">
+                    <!-- Icon injected by JS -->
+                    Light Mode
+                </button>
+                <a href="index.html" class="btn-secondary" style="text-decoration: none;">New Analysis</a>
+            </div>
+        </header>
+
+        <div id="statsContainer">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Analyses</h3>
+                    <div class="stat-number" id="totalAnalyses">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <div class="stat-number" id="avgScore">0%</div>
+                </div>
+            </div>
+
+            <div class="card analytics-card">
+                <h2>📊 Score Distribution</h2>
+                <div class="score-bars">
+                    <div class="bar-item">
+                        <span class="bar-label">Excellent (80-100%)</span>
+                        <div class="bar-track">
+                            <div class="bar-fill excellent" id="excellentBar" style="width: 0%"></div>
+                        </div>
+                        <span class="bar-count" id="excellentCount">0</span>
+                    </div>
+                    <div class="bar-item">
+                        <span class="bar-label">Good (60-79%)</span>
+                        <div class="bar-track">
+                            <div class="bar-fill good" id="goodBar" style="width: 0%"></div>
+                        </div>
+                        <span class="bar-count" id="goodCount">0</span>
+                    </div>
+                    <div class="bar-item">
+                        <span class="bar-label">Fair (40-59%)</span>
+                        <div class="bar-track">
+                            <div class="bar-fill fair" id="fairBar" style="width: 0%"></div>
+                        </div>
+                        <span class="bar-count" id="fairCount">0</span>
+                    </div>
+                    <div class="bar-item">
+                        <span class="bar-label">Poor (0-39%)</span>
+                        <div class="bar-track">
+                            <div class="bar-fill poor" id="poorBar" style="width: 0%"></div>
+                        </div>
+                        <span class="bar-count" id="poorCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card analytics-card">
+                <h2>🎯 Top Missing Skills</h2>
+                <div id="topSkills"></div>
+            </div>
+
+            <div class="card analytics-card">
+                <h2>💼 Job Categories</h2>
+                <div id="jobCategories"></div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Chat Widget -->
+        <div id="chatWidget" class="chat-widget">
+            <button id="chatToggleBtn" class="chat-fab">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </button>
+
+            <div id="chatWindow" class="chat-window">
+                <div class="chat-header">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1v-1a7 7 0 0 1 7-7M2 13h20" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.2rem; margin: 0;">AI Career Coach</h3>
+                            <p style="font-size: 0.8rem; opacity: 0.8;">Always online</p>
+                        </div>
+                    </div>
+                    <button id="closeChatOps" style="background:none; border:none; color:white; cursor:pointer;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot">
+                        Hello! 🎨 I'm your creative career assistant. How can I help you design your future?
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask anything..." autocomplete="off">
+                    <button id="sendMessageBtn"
+                        style="background: #000; color: #fff; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="theme.js"></script>
+        <script src="chatbot.js"></script>
+        <script src="analytics.js"></script>
+</body>
+
+</html>

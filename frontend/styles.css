@@ -1,0 +1,1417 @@
+/* ===== CareerMate - Homepage Aesthetic ===== */
+:root {
+    /* Brand Colors */
+    --figma-red: #F24E1E;
+    --figma-green: #0ACF83;
+    --figma-blue: #1ABCFE;
+    --figma-purple: #A259FF;
+    --figma-orange: #F06543;
+
+    /* Functional Colors (Light Default) */
+    --primary: #000000;
+    --bg-app: #F0F4F8;
+    --bg-surface: rgba(255, 255, 255, 0.75);
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --border-light: rgba(0, 0, 0, 0.06);
+
+    /* Layout */
+    --sidebar-width: 260px;
+    --header-height: 80px;
+    --card-radius: 24px;
+
+    /* Geometric Doodle Pattern - Subtle Dot Grid with Circuit Accents */
+    --bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] {
+    --bg-app: #0f172a;
+    /* Deep Navy/Slate */
+    --bg-surface: rgba(30, 41, 59, 0.7);
+    /* Dark Glass */
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --border-light: rgba(255, 255, 255, 0.1);
+
+    /* Enhance gradients for dark mode */
+    --bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Add global transition for smooth theme switch */
+body,
+.sidebar,
+.bento-card,
+.card,
+input,
+textarea,
+.score-inner {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-app);
+    /* Original Background Pattern Restored */
+    background-image: var(--bg-pattern), linear-gradient(120deg, var(--bg-app) 0%, #1e293b 100%);
+    background-blend-mode: normal, normal;
+
+    color: var(--text-primary);
+    overflow: hidden;
+
+    height: 100vh;
+    display: flex;
+    /* Professional Tracking */
+    letter-spacing: -0.015em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Premium Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 100px;
+    border: 3px solid transparent;
+    /* Creates a padding effect */
+    background-clip: content-box;
+    transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.4);
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+
+/* ===== Premium Text Selection ===== */
+::selection {
+    background: rgba(162, 89, 255, 0.2);
+    /* Brand Purple tint */
+    color: inherit;
+    text-shadow: none;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: var(--sidebar-width);
+    background: rgba(255, 255, 255, 0.7);
+    /* Glassy Sidebar */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-right: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    height: 100vh;
+    z-index: 100;
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.02);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.05em;
+    font-size: 1.4rem;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #111, #555);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    /* Optional: subtle backing */
+    /* background: rgba(0,0,0,0.03); */
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--figma-blue);
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    /* Gradient Active State */
+    background: linear-gradient(135deg, #1ABCFE 0%, #A259FF 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(162, 89, 255, 0.3);
+}
+
+/* ===== MAIN CONTENT (Bento Grid) ===== */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    height: 100vh;
+}
+
+.hero-section {
+    padding: 3.5rem 4rem;
+    /* Cleaner Hero BG to let body gradient shine through, just partial overlay */
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4), transparent 70%);
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+/* Optional: Add a floating decorative element to hero */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 15%;
+    width: 60px;
+    height: 60px;
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z' stroke='%23A259FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    transform: rotate(15deg);
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(15deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(20deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(15deg);
+    }
+}
+
+.hero-title {
+    font-size: 3.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    /* Gradient Text Effect */
+    background: linear-gradient(135deg, #111 0%, #555 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    /* Fallback */
+}
+
+[data-theme="dark"] .hero-title {
+    background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #444;
+    /* Darker for better contrast on gradient */
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-gap: 24px;
+    /* Refined spacing */
+    padding: 0 4rem 4rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Bento Cards - Professional Glassmorphism */
+.bento-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--card-radius);
+    padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 12px 24px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    /* For accent borders */
+}
+
+.bento-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #fff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Input Cards Styling - Premium Lite Look with Custom Background */
+.card-input,
+.project-form,
+#setupView {
+    grid-column: span 8;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.9)), url('doodle-bg.jpg') !important;
+    background-blend-mode: normal, normal;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid rgba(162, 89, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.8),
+        0 4px 15px rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+    /* Ensure text follows theme */
+}
+
+.card-input h3,
+.project-form h2,
+#setupView h2 {
+    font-size: 1.3rem;
+    background: linear-gradient(90deg, #111, #444);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    /* More breathing room */
+}
+
+/* Ensure project form matches card-input top border */
+.card-input {
+    border-top: 6px solid var(--figma-blue);
+    position: relative;
+}
+
+.project-form,
+#setupView {
+    border-top: 6px solid var(--figma-purple);
+}
+
+.card-input:focus-within {
+    border-color: var(--figma-blue);
+    box-shadow: 0 15px 40px rgba(26, 188, 254, 0.15), inset 0 0 0 1px rgba(26, 188, 254, 0.1);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.95)), url('doodle-bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    transform: translateY(-2px);
+}
+
+/* Preserve background on hover for card-input */
+.card-input:hover {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.9)), url('doodle-bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Premium Upload Card */
+/* Premium Upload Card (Lighter Version) with Custom Background */
+.card-upload {
+    grid-column: span 4;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(240, 249, 255, 0.85)), url('doodle-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(26, 188, 254, 0.3);
+    color: var(--text-primary);
+    /* Dark text for contrast */
+    box-shadow: 0 15px 35px rgba(26, 188, 254, 0.1);
+    background-blend-mode: normal, normal;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .card-upload {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+    border-color: rgba(26, 188, 254, 0.3);
+    color: var(--text-primary);
+}
+
+.upload-drop-zone {
+    border: 2px dashed rgba(26, 188, 254, 0.4);
+    /* Blue-ish dash */
+    background: rgba(26, 188, 254, 0.03);
+    border-radius: 18px;
+    height: 100%;
+    transition: all 0.3s;
+    color: var(--text-primary);
+}
+
+.upload-drop-zone p {
+    color: var(--text-primary);
+    /* Ensure explicit text visibility */
+}
+
+.card-upload:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(26, 188, 254, 0.15);
+    border-color: var(--figma-blue);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(240, 249, 255, 0.85)), url('doodle-bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.card-upload:hover .upload-drop-zone {
+    border-color: var(--figma-blue);
+    background: rgba(26, 188, 254, 0.08);
+    box-shadow: 0 0 15px rgba(26, 188, 254, 0.1);
+}
+
+.card-score {
+    grid-column: span 4;
+    background: rgba(255, 255, 255, 0.85);
+    /* Green Accent Top Border */
+    border-top: 6px solid var(--figma-green);
+}
+
+.card-skills {
+    grid-column: span 8;
+    /* Orange Accent Top Border */
+    border-top: 6px solid var(--figma-orange);
+}
+
+.card-stats {
+    grid-column: span 12;
+    background: #111;
+    /* Softer black */
+    color: #fff;
+    border: none;
+    /* Rainbow or Gradient Top Border */
+    background-image: linear-gradient(#111, #111), linear-gradient(90deg, #F24E1E, #A259FF, #1ABCFE, #0ACF83);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border: 4px solid transparent;
+    /* Shows gradient border */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.card-stats:hover {
+    background: #000 !important;
+    color: #fff !important;
+    transform: translateY(-4px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    /* Re-apply gradient trick on hover if needed, or simple black */
+    background-image: linear-gradient(#000, #000), linear-gradient(90deg, #F24E1E, #A259FF, #1ABCFE, #0ACF83);
+}
+
+/* Typography inside cards */
+/* Typography inside cards */
+.bento-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+/* Inputs specialized */
+/* Inputs specialized - Premium Global Look */
+/* Inputs specialized - Premium Global Look */
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.05);
+    /* Slight tint for better contrast */
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+/* Fix option visibility in Dark Mode */
+option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] option {
+    background-color: #1e293b;
+    /* Fallback opaque color for select dropdowns */
+    color: #F8FAFC;
+}
+
+/* Placeholder styling */
+::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    /* Subtle text glow */
+    text-shadow: 0 0 0.5px rgba(0, 0, 0, 0.1);
+}
+
+/* Creative 'Ruled Paper' Look for JD Input */
+/* Clean Modern Typography for JD Input */
+#jdInput {
+    background: transparent;
+    line-height: 1.6;
+    padding: 1rem;
+    font-family: 'Inter', sans-serif;
+    border-left: 2px solid rgba(0, 0, 0, 0.1);
+    /* Subtle indentation guide */
+    color: var(--text-primary);
+}
+
+
+
+#jdInput:focus {
+    background-image: linear-gradient(rgba(162, 89, 255, 0.1) 1px, transparent 1px);
+    /* Highlight lines on focus */
+    color: #111;
+}
+
+/* Upload Area specialized */
+.upload-drop-zone {
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-drop-zone:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.02);
+}
+
+/* Score Circle */
+.score-display {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    /* Removed conic-gradient as we use SVG */
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: visible;
+    /* Ensure SVG isn't clipped */
+}
+
+.score-inner {
+    width: 120px;
+    /* Reduced from 140px to prevent clipping */
+    height: 120px;
+    background: var(--bg-surface);
+    /* Adaptive background */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.score-val {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Buttons */
+/* Animations */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-pop {
+    animation: popIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes pulse-blue {
+    0% {
+        box-shadow: 0 0 0 0 rgba(26, 188, 254, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(26, 188, 254, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(26, 188, 254, 0);
+    }
+}
+
+/* Premium Button with Pulse */
+.btn-action {
+    background: linear-gradient(135deg, #1ABCFE 0%, #0099FF 100%);
+    color: #fff;
+    padding: 1.1rem 2.5rem;
+    /* Larger, more premium click area */
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(26, 188, 254, 0.4);
+    position: relative;
+    overflow: hidden;
+    animation: pulse-blue 2s infinite;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(26, 188, 254, 0.5);
+    filter: brightness(1.1);
+}
+
+/* Shimmering Hero Text */
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+
+    /* Premium Gold/Silver/Text Gradient */
+    background: linear-gradient(to right,
+            #111 20%,
+            #555 30%,
+            #A259FF 40%,
+            #1ABCFE 50%,
+            #555 60%,
+            #111 80%);
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+
+    animation: shimmer 5s linear infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Chat Window Override */
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    height: 600px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    border: 4px solid #000;
+    /* Bold Border */
+}
+
+.chat-window.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.chat-header {
+    background: #000;
+    color: #fff;
+    padding: 1.5rem;
+}
+
+.chat-messages {
+    padding: 1.5rem;
+    background: #F9F9F9;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Consistent Glass Card for non-bento pages */
+.card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--card-radius);
+    padding: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 12px 24px rgba(0, 0, 0, 0.04);
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Secondary Button - Premium Ghost Style */
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: var(--text-primary);
+    padding: 0.8rem 1.5rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* 3D Tilt Card */
+.project-card-3d {
+    transform-style: preserve-3d;
+    will-change: transform;
+    /* Other properties handled by JS, backing style here */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.message {
+    padding: 1rem;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    max-width: 85%;
+}
+
+.message.user {
+    background: var(--figma-blue);
+    color: #fff;
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 2px;
+}
+
+.message.bot {
+    background: #fff;
+    border: 1px solid #eee;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.chat-input-area {
+    padding: 1rem;
+    background: #fff;
+    display: flex;
+    gap: 0.5rem;
+    border-top: 1px solid #eee;
+}
+
+.chat-input-area input {
+    background: #F5F5F5;
+    padding: 1rem;
+    border-radius: 100px;
+    width: 100%;
+    border: none;
+}
+
+/* Removed duplicate/orphaned variable declarations - already defined in :root at top of file */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    line-height: 1.5;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    /* Prevent body scroll, layout handles it */
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--text-primary);
+    border-radius: 8px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+}
+
+.nav-item:hover {
+    background: #F0F2F5;
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background: #EBF8FF;
+    /* Light blue tint */
+    color: var(--primary);
+}
+
+.nav-item.active svg {
+    opacity: 1;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    height: 100vh;
+    scroll-behavior: smooth;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-title h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+}
+
+.page-title p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ===== COMPONENTS ===== */
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    /* Sharper corners */
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-analyze {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--text-primary);
+    /* Black style */
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover,
+.btn-analyze:hover {
+    background: #000;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: white;
+    border: 1px solid var(--border-light);
+    color: var(--text-primary);
+    padding: 0.6rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-disabled);
+    background: #FAFAFA;
+}
+
+/* Inputs & Forms */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background: #FAFAFA;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(24, 160, 251, 0.1);
+}
+
+/* Upload Area (Dashed) */
+.upload-area {
+    border: 2px dashed var(--border-light);
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    text-align: center;
+    background: #FAFAFA;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-area:hover,
+.upload-area.highlight {
+    border-color: var(--primary);
+    background: #F0F9FF;
+}
+
+/* Score Visuals - Minimalist */
+.score-circle {
+    width: 120px;
+    height: 120px;
+}
+
+.score-bg {
+    fill: none;
+    stroke: #F0F0F0;
+    stroke-width: 8;
+}
+
+.score-progress {
+    fill: none;
+    stroke: var(--success);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.score-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+}
+
+/* Tags */
+.skill-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    margin: 0.25rem;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.skill-tag:hover {
+    background: #F0F9FF;
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.skill-tag.missing {
+    background: #FFF5F5;
+    border-color: #FEB2B2;
+    color: #C53030;
+}
+
+.skill-tag.missing:hover {
+    background: #FEE;
+    border-color: #FC8181;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(197, 48, 48, 0.2);
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Animation Utils */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* ===== MODERN CHAT WIDGET ===== */
+.chat-widget {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+}
+
+.chat-fab {
+    width: 60px;
+    height: 60px;
+    background: var(--primary);
+    border-radius: 30px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(24, 160, 251, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.chat-fab:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(24, 160, 251, 0.5);
+}
+
+.chat-fab svg {
+    color: white;
+    width: 28px;
+    height: 28px;
+}
+
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    height: 600px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-window.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+}
+
+.chat-header {
+    background: var(--primary);
+    padding: 1.25rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.bot-avatar {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+.chat-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.chat-info p {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: white;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    padding: 0.25rem;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    /* Custom Background for Chatbot */
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('bg-custom.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: local;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+[data-theme="dark"] .chat-messages {
+    background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95)), url('bg-custom.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #E2E8F0;
+    border-radius: 3px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+    animation: messageSlideIn 0.3s ease;
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.user {
+    align-self: flex-end;
+    background: var(--primary);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.message.bot {
+    align-self: flex-start;
+    background: white;
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 0.25rem;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #CBD5E1;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+.chat-input-area {
+    padding: 1.25rem;
+    background: white;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-light);
+    border-radius: 24px;
+    outline: none;
+    transition: all 0.2s;
+    background: #F8FAFC;
+    font-size: 0.95rem;
+}
+
+.chat-input-area input:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(24, 160, 251, 0.1);
+}
+
+.btn-send {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-send:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+.btn-send svg {
+    margin-left: -2px;
+}
+
+
+
+#toggleResumeText {
+    position: relative;
+    z-index: 10;
+}
+
+/* Revert to simple hidden input approach */
+/* Revert to simple hidden input approach */
+#resumeUpload {
+    display: none !important;
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "1",
+    "timestamp": "2025-12-10T22:15:01.662386",
+    "score": 85,
+    "job_title": "Full Stack Developer",
+    "missing_skills": [
+      "Docker",
+      "Kubernetes"
+    ],
+    "matched_skills": [
+      "Python",
+      "React",
+      "Node.js"
+    ]
+  },
+  {
+    "id": "2",
+    "timestamp": "2025-12-11T22:15:01.662452",
+    "score": 65,
+    "job_title": "Frontend Engineer",
+    "missing_skills": [
+      "TypeScript",
+      "Jest",
+      "AWS"
+    ],
+    "matched_skills": [
+      "React",
+      "CSS",
+      "HTML"
+    ]
+  },
+  {
+    "id": "3",
+    "timestamp": "2025-12-12T22:15:01.662452",
+    "score": 45,
+    "job_title": "Data Scientist",
+    "missing_skills": [
+      "TensorFlow",
+      "PyTorch",
+      "Tableau"
+    ],
+    "matched_skills": [
+      "Python",
+      "Pandas",
+      "SQL"
+    ]
+  },
+  {
+    "id": "4",
+    "timestamp": "2025-12-12T22:15:01.662452",
+    "score": 92,
+    "job_title": "Backend Developer",
+    "missing_skills": [
+      "Redis"
+    ],
+    "matched_skills": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Docker"
+    ]
+  }
+]

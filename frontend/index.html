@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerMate - AI Career Superpower</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Landing Page Specific Overrides */
+        body {
+            height: auto;
+            overflow-y: auto;
+            display: block;
+        }
+
+        .landing-header {
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] .landing-header {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .landing-hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-headline {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #111 0%, #555 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.03em;
+        }
+
+        [data-theme="dark"] .hero-headline {
+            background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            border-radius: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--figma-purple);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem 2.5rem;
+            background: #111;
+            color: #fff;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: #000;
+        }
+
+        [data-theme="dark"] .cta-button {
+            background: #fff;
+            color: #111;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="landing-header">
+        <div class="logo-area" style="margin: 0;">
+            <div class="logo-icon">
+                <img src="logo.png" alt="CareerMate Logo" width="40" height="40"
+                    style="border-radius: 8px; object-fit: cover;">
+            </div>
+            <span>CareerMate</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <button id="themeToggleBtn"
+                style="background: transparent; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 0.95rem; opacity: 0.7;">
+                <!-- Icon via JS -->
+                Light Mode
+            </button>
+            <a href="app.html" class="cta-button" style="padding: 0.6rem 1.2rem; font-size: 0.95rem;">Launch App</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="landing-hero animate-pop">
+            <h1 class="hero-title">Supercharge Your Career<br>with AI Precision.</h1>
+            <p class="hero-subtitle"
+                style="font-size: 1.3rem; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Optimize resumes, build diverse portfolios, and master interviews with your personal AI career coach.
+            </p>
+            <a href="app.html" class="cta-button">
+                Get Started for Free
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card" onclick="window.location.href='app.html'">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(162, 89, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--figma-purple);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <h3>Resume Analyzer</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Get instant, AI-driven scoring and actionable
+                    feedback to beat the ATS.</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='projects.html'">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(26, 188, 254, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--figma-blue);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <h3>Project Builder</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Turn ideas into showcased projects with
+                    auto-generated READMEs and descriptions.</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='interview.html'">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(240, 101, 67, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--figma-orange);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    </svg>
+                </div>
+                <h3>Mock Interview</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Practice real behavioral and technical
+                    questions with instant AI feedback.</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='analytics.html'">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(10, 207, 131, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--figma-green);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <h3>Market Analytics</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Track your progress and see how your skills
+                    compare to market demands.</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='app.html'">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(162, 89, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: #A259FF;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        <path d="M12 7v2"></path>
+                        <path d="M9 11h6"></path>
+                        <circle cx="12" cy="11" r="1" fill="currentColor"></circle>
+                    </svg>
+                </div>
+                <h3>AI Assistant</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Your personal 24/7 career coach. Ask anything
+                    about interviews, salary, or skills.</p>
+            </div>
+        </div>
+
+        <footer
+            style="text-align: center; padding: 2rem; color: var(--text-secondary); font-size: 0.9rem; border-top: 1px solid var(--border-light);">
+            &copy; 2025 CareerMate AI. Crafted for success.
+        </footer>
+    </main>
+
+    <script src="theme.js"></script>
+</body>
+
+</html>
