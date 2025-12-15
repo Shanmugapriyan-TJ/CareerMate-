@@ -54,72 +54,154 @@ def generate_smart_fallback(jd_text, resume_text, missing_skills):
     # Create personalized gap analysis
     if missing_skills:
         skill_list = ", ".join(missing_skills[:5])
-        gap_text = f"Your profile shows strong potential, but you're missing key skills: {skill_list}. Focus on acquiring these to become a competitive candidate for this role."
+        gap_text = f"Your profile shows strong foundational skills, but you're missing several critical requirements for this role: {skill_list}. These skills are essential for the position and should be your immediate focus. With dedicated effort over the next 2-3 months, you can significantly strengthen your candidacy."
     else:
-        gap_text = "Excellent match! Your skills align well with the job requirements. Continue building on your strengths and stay updated with industry trends."
+        gap_text = "Excellent match! Your skills align very well with the job requirements. Consider deepening your expertise in your strongest areas and staying current with emerging trends in your field. You're well-positioned to be a strong candidate for this role."
     
     # Generate targeted suggestions
     suggestions = []
     courses = []
     projects = []
     
-    # Categorize missing skills
-    programming_langs = ["python", "java", "javascript", "typescript", "c++", "go", "rust", "ruby"]
-    frameworks = ["react", "angular", "vue", "django", "flask", "spring", "nodejs", "express"]
-    databases = ["sql", "mysql", "postgresql", "mongodb", "redis", "elasticsearch"]
-    cloud_tools = ["aws", "azure", "gcp", "docker", "kubernetes", "terraform"]
+    # Categorize missing skills with specific recommendations
+    missing_lower = " ".join([s.lower() for s in missing_skills])
     
-    missing_lower = [s.lower() for s in missing_skills]
+    # Java/Spring Boot specific
+    if any(word in missing_lower for word in ["spring", "spring boot", "rest api", "rest"]):
+        suggestions.extend([
+            "Complete the official Spring Boot Getting Started guides at spring.io/guides - build at least 3 different REST APIs",
+            "Study REST API design best practices: HTTP methods, status codes, versioning, and HATEOAS principles",
+            "Build a production-ready Spring Boot application with proper exception handling, logging, and testing"
+        ])
+        courses.extend([
+            "Spring & Hibernate for Beginners (includes Spring Boot) by Chad Darby - Udemy, 45 hours, highly rated",
+            "RESTful Web Services, Java, Spring Boot, Spring MVC and JPA by Sergey Kargopolov - Udemy, 18 hours",
+            "Master Microservices with Spring Boot and Spring Cloud by  in28Minutes - Udemy, 22 hours with hands-on projects"
+        ])
+        projects.extend([
+            "Task Management REST API (Spring Boot + PostgreSQL + JWT authentication + Docker + Swagger documentation)",
+            "E-commerce Backend (Spring Boot + MySQL + Spring Security + Payment gateway integration + Redis caching)",
+            "Blog Platform with Microservices (Spring Boot services + Spring Cloud + RabbitMQ + Kubernetes deployment)"
+        ])
     
-    has_programming = any(lang in " ".join(missing_lower) for lang in programming_langs)
-    has_framework = any(fw in " ".join(missing_lower) for fw in frameworks)
-    has_database = any(db in " ".join(missing_lower) for db in databases)
-    has_cloud = any(tool in " ".join(missing_lower) for tool in cloud_tools)
+    # Python/Django/Flask
+    elif any(word in missing_lower for word in ["python", "django", "flask", "fastapi"]):
+        suggestions.extend([
+            "Master Python fundamentals through LeetCode problems - solve 50 easy and 30 medium problems",
+            "Build 3 complete web applications with Django or Flask, deploying each to production (Heroku/AWS)",
+            "Learn Django REST Framework for building APIs - create at least 2 API-based projects"
+        ])
+        courses.extend([
+            "Python and Django Full Stack Web Developer Bootcamp by Jose Portilla - Udemy, 32 hours",
+            "REST APIs with Flask and Python by Jose Salvatierra - Udemy, 17 hours with authentication",
+            "FastAPI - The Complete Course 2024 (Beginner + Advanced) by Eric Roby - Udemy, 19 hours"
+        ])
+        projects.extend([
+            "Social Media Platform (Django + PostgreSQL + Redis + Celery + WebSockets for real-time features)",
+            "REST API for Inventory Management (Flask/FastAPI + MySQL + JWT + Docker + comprehensive testing)",
+            "Machine Learning Model API (FastAPI + scikit-learn + model versioning + monitoring dashboard)"
+        ])
     
-    # Targeted suggestions
-    if has_programming:
-        suggestions.append("Start with online coding challenges on platforms like LeetCode or HackerRank to build programming proficiency")
-        courses.append("Complete a comprehensive course on the required programming language (Coursera, Udemy, or freeCodeCamp)")
+    # JavaScript/React/Node
+    elif any(word in missing_lower for word in ["react", "javascript", "nodejs", "node.js", "typescript"]):
+        suggestions.extend([
+            "Master ES6+ JavaScript features and asynchronous programming (Promises, async/await)",
+            "Build 3 React applications with hooks, context API, and proper state management (Redux or Zustand)",
+            "Create a full-stack application with Node.js backend and React frontend, deploy to Vercel/Netlify + Heroku"
+        ])
+        courses.extend([
+            "React - The Complete Guide 2024 by Maximilian Schwarzmüller - Udemy, 48 hours, includes hooks and Redux",
+            "The Complete Node.js Developer Course by Andrew Mead - Udemy, 35 hours with MongoDB and REST APIs",
+            "TypeScript: The Complete Developer's Guide by Stephen Grider - Udemy, 25 hours"
+        ])
+        projects.extend([
+            "Full-stack Task Manager (React + TypeScript + Node.js + Express + MongoDB + JWT authentication)",
+            "Real-time Chat Application (React + Socket.io + Node.js + Redis pub/sub + file sharing)",
+            "E-commerce Store (Next.js + Stripe payments + headless CMS + cart management + admin dashboard)"
+        ])
     
-    if has_framework:
-        suggestions.append("Build a full-stack project using the required framework to demonstrate hands-on experience")
-        courses.append("Take an official framework tutorial or certification course")
-        projects.append("Create a portfolio website or web application showcasing the framework")
+    # Cloud (AWS/Azure/GCP)
+    elif any(word in missing_lower for word in ["aws", "azure", "gcp", "cloud"]):
+        suggestions.extend([
+            "Get AWS Certified Cloud Practitioner certification ($100 exam fee, validates foundational knowledge)",
+            "Deploy 3 applications to AWS using EC2, S3, and RDS - learn CloudFormation or Terraform for infrastructure as code",
+            "Set up CI/CD pipeline using AWS CodePipeline or GitHub Actions with automated deployments"
+        ])
+        courses.extend([
+            "Ultimate AWS Certified Cloud Practitioner CLF-C02 by Stephane Maarek - Udemy, 14 hours + practice exams",
+            "AWS Certified Solutions Architect Associate SAA-C03 by Stephane Maarek - Udemy, 27 hours comprehensive",
+            "Learn DevOps: CI/CD with Jenkins using Pipelines by Tao W - Udemy, 11 hours hands-on"
+        ])
+        projects.extend([
+            "Deploy 3-Tier Web Application on AWS (EC2 + RDS + S3 + CloudFront CDN + Auto Scaling + Load Balancer)",
+            "Serverless REST API (AWS Lambda + API Gateway + DynamoDB + Cognito authentication + CloudWatch monitoring)",
+            "Containerized Microservices (ECS/EKS + Docker + ECR + automated CI/CD with CodePipeline)"
+        ])
     
-    if has_database:
-        suggestions.append("Learn database design principles and practice writing SQL queries")
-        courses.append("Complete a database management course (e.g., 'Introduction to Databases' on Coursera)")
-        projects.append("Build a data-driven application with proper database schema design")
+    # Docker/Kubernetes
+    elif any(word in missing_lower for word in ["docker", "kubernetes", "k8s", "container"]):
+        suggestions.extend([
+            "Containerize 3 different applications with Docker - write optimized Dockerfiles and docker-compose configurations",
+            "Deploy a multi-container application to Kubernetes - learn pods, services, deployments, and ingress",
+            "Get Certified Kubernetes Administrator (CKA) certification to prove your expertise ($395 exam)"
+        ])
+        courses.extend([
+            "Docker and Kubernetes: The Complete Guide by Stephen Grider - Udemy, 22 hours with real projects",
+            "Kubernetes for the Absolute Beginners by Mumshad Mannambeth - Udemy, 6 hours hands-on labs",
+            "Certified Kubernetes Administrator (CKA) with Practice Tests by Mumshad Mannambeth - Udemy, 13 hours"
+        ])
+        projects.extend([
+            "Deploy Microservices App (Docker Compose locally + Kubernetes cluster + Helm charts + monitoring with Prometheus)",
+            "CI/CD Pipeline with Containers (Jenkins + Docker + Kubernetes + automated testing + rolling updates)",
+            "Service Mesh Implementation (Kubernetes + Istio + observability + traffic management + security policies)"
+        ])
     
-    if has_cloud:
-        suggestions.append("Get familiar with cloud console and deploy a simple application")
-        courses.append("Pursue cloud certifications (AWS Certified Cloud Practitioner, Azure Fundamentals)")
-        projects.append("Deploy your portfolio or project to a cloud platform with CI/CD")
+    # Database
+    elif any(word in missing_lower for word in ["sql", "mysql", "postgresql", "mongodb", "database"]):
+        suggestions.extend([
+            "Master SQL fundamentals - practice complex queries, joins, subqueries, and window functions on LeetCode SQL",
+            "Design and normalize 3 different database schemas for real applications - understand 1NF, 2NF, 3NF",
+            "Learn database optimization - indexing strategies, query performance tuning, and EXPLAIN plans"
+        ])
+        courses.extend([
+            "The Complete SQL Bootcamp by Jose Portilla - Udemy, 9 hours covering PostgreSQL",
+            "MySQL, SQL and Stored Procedures from Beginner to Advanced by John Purcell - Udemy, 18 hours",
+            "MongoDB - The Complete Developer's Guide 2024 by Maximilian Schwarzmüller - Udemy, 18 hours"
+        ])
+        projects.extend([
+            "Database-Driven Application (Complex schema + transactions + stored procedures + performance optimization with indexes)",
+            "Data Analytics Dashboard (PostgreSQL + complex SQL queries + aggregations + visualization with Chart.js/D3)",
+            "Multi-tenant SaaS Database (MySQL + row-level security + query optimization + automated backups + replication)"
+        ])
     
-    # Generic but useful suggestions
+    # Generic fallback for other skills
     if not suggestions:
+        top_skills = missing_skills[:3] if len(missing_skills) >= 3 else missing_skills
         suggestions = [
-            f"Focus on learning {missing_skills[0] if missing_skills else 'the required skills'} through hands-on projects",
-            "Update your resume to highlight relevant technical skills in a dedicated section",
-            "Contribute to open-source projects to gain practical experience",
-            "Build a portfolio showcasing projects that use the missing skills"
+            f"Create a structured learning plan for {', '.join(top_skills)} - allocate 2 hours daily for 60 days",
+            f"Build 2-3 portfolio projects specifically demonstrating {top_skills[0]} proficiency with clean code and documentation",
+            "Join relevant online communities (Reddit, Discord, Stack Overflow) and answer questions to solidify your learning",
+            "Contribute to open-source projects that use these technologies - search GitHub for 'good first issue' tags",
+            "Update your resume with a dedicated 'Technical Skills' section highlighting your new competencies once you build projects"
         ]
     
     if not courses:
         courses = [
-            "Search for courses on Coursera, Udemy, or edX for the required skills",
-            "Check official documentation and tutorials for hands-on learning"
+            "Search Udemy, Coursera, or Pluralsight for highly-rated courses on your missing skills (look for 4.5+ stars, 10k+ students)",
+            "Follow official documentation and tutorials provided by the technology maintainers (e.g., Spring.io, React.dev)",
+            "Consider free resources: freeCodeCamp, The Odin Project, or YouTube channels like Traversy Media, Academind"
         ]
     
     if not projects:
         projects = [
-            "Build a project that solves a real-world problem using the missing skills",
-            "Recreate popular applications to understand architecture and best practices"
+            f"Build a production-ready application using {missing_skills[0] if missing_skills else 'the required stack'} with proper error handling, logging, and testing",
+            "Create a microservices architecture project demonstrating scalability and DevOps practices",
+            "Develop a full-stack application solving a real problem in your domain of interest - deploy it and add to your portfolio"
         ]
     
     return {
         "gap_analysis_text": gap_text,
-        "suggestions": suggestions[:5],  # Limit to 5
+        "suggestions": suggestions[:6],  # Limit to 6
         "recommended_courses": courses[:3],  # Limit to 3
         "recommended_projects": projects[:3]  # Limit to 3
     }
@@ -196,21 +278,52 @@ def run_match_analysis(jd_text: str, resume_text: str):
 
     # 4) LLM augmentation (if Groq available)
     prompt = f"""
-    JOB DESCRIPTION:
-    {jd_text[:3000]}
+You are a Senior Technical Recruiter analyzing a candidate's fit for a role.
 
-    RESUME (skills extracted): {', '.join(result.get('detailed', {}).get('candidate_skills', [])[:200])}
+JOB DESCRIPTION:
+{jd_text[:3000]}
 
-    LOCAL_SCORE: {result.get('score')}
-    MISSING: {', '.join(missing_skills[:40])}
+CANDIDATE'S RESUME SKILLS:
+{', '.join(result.get('detailed', {}).get('candidate_skills', [])[:200])}
 
-    TASK:
-    Provide JSON with:
-      - gap_analysis_text (2-3 sentences analyzing the candidate's fit),
-      - suggestions: [4-6 actionable tips],
-      - recommended_courses: [2-3 specific courses],
-      - recommended_projects: [2-3 project ideas]
-    """
+MATCH SCORE: {result.get('score')}%
+MISSING CRITICAL SKILLS: {', '.join(missing_skills[:40])}
+
+TASK: Provide a detailed, actionable analysis in JSON format with these fields:
+
+1. "gap_analysis_text": A 3-4 sentence analysis that:
+   - Starts with candidate's strengths (what skills they HAVE that match)
+   - Identifies the TOP 3-5 most critical missing skills for THIS specific role
+   - Explains WHY these skills matter for the role
+   - Gives an honest assessment of their candidacy strength
+
+2. "suggestions": Array of 5-6 SPECIFIC, actionable steps like:
+   - "Complete the official Spring Boot tutorial at spring.io/guides and build 2 REST APIs"
+   - "Earn AWS Certified Cloud Practitioner certification ($100, 90 mins exam)"
+   - "Contribute to 3 open-source Spring projects on GitHub (search: 'spring boot good first issue')"
+   NOT generic like "Learn the framework" or "Build projects"
+
+3. "recommended_courses": Array of 3 REAL courses with platforms and specifics:
+   - "Spring & Hibernate for Beginners by Chad Darby (Udemy, 45 hours, $19.99 on sale)"
+   - "AWS Certified Solutions Architect - Associate 2024 (Udemy, 27 hours, includes 6 practice exams)"
+   - "RESTful Web Services with Spring Boot (LinkedIn Learning, 2.5 hours)"
+   Include platform names, durations, and approximate costs where relevant.
+
+4. "recommended_projects": Array of 3 CONCRETE project ideas with tech stacks:
+   - "Build a Task Management REST API (Spring Boot + PostgreSQL + JWT auth + Docker deployment)"
+   - "Full-stack E-commerce Platform (React frontend + Spring Boot backend + Stripe payments + AWS S3 for images)"
+   - "Microservices Blog System (Spring Boot services + RabbitMQ + Redis caching + Kubernetes orchestration)"
+
+CRITICAL RULES:
+- Be SPECIFIC with course names, platforms, costs
+- Give CONCRETE project ideas with exact technologies
+- Reference actual platforms (Udemy, Coursera, Pluralsight, freeCodeCamp, etc.)
+- Make suggestions IMMEDIATELY actionable
+- Focus on the MOST important gaps, not everything
+- Match the depth of learning to the candidate's current level
+
+Output ONLY the JSON object, nothing else:
+"""
 
     try:
         response = client.chat.completions.create(
